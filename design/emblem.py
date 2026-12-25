@@ -7,7 +7,7 @@ import numpy as np
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.svgLib.path import parse_path
 
-SIDE_X, SIDE_Z, SIDE_WIDTH = 37.75, 13.50, 9.6
+SIDE_X, SIDE_Z, SIDE_WIDTH = 31.525, 13.82, 9.6
 
 
 def rings(width):
