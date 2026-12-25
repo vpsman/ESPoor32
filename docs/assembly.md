@@ -2,7 +2,7 @@
 
 [ESPoor32](../README.md) · V25 Eco
 
-Use both parts from the [V25 Eco plate](../print/ESPoor32-A1-mini-PLA.3mf). The internal stops beside the microSD slot must enter the recesses inside the cab.
+Use a matching V25 Eco cover and tray. The internal stops beside the microSD slot must enter the recesses inside the cab.
 
 Disconnect Ethernet and USB-C and remove the microSD card. Leave the PoE HAT attached with its original screws. The **flat end** of the case holds the ports. The **cab** is the sloped end over the microSD slot.
 
@@ -10,7 +10,7 @@ Disconnect Ethernet and USB-C and remove the microSD card. Leave the PoE HAT att
 
 ## Print checks
 
-Check Preview for gaps around the roof logo. Watch the first layer at the two notches in the emblem and stop if the nozzle drags on a ridge. After the plate cools, check these spans for drooping strands.
+In Preview, inspect the entire first layer of both the roof and tray for gaps or doubled lines, especially around the roof emblem. Watch the first layer at the two notches in the emblem and stop if the nozzle drags on a ridge. After the plate cools, check these spans for drooping strands.
 
 | Part | Feature | Print height |
 | --- | --- | --- |

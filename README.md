@@ -32,9 +32,17 @@ The raised wheels share the yellow body colour and the tray prints entirely in b
 
 ## Print in one colour
 
-Import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as separate objects in millimetres. They are already oriented for printing. Assign both to the same PLA filament and disable the prime tower. Start with a 0.20 mm first layer, 0.12 mm subsequent layers, four walls, Arachne, 20% gyroid, 45 mm/s outer walls and 22 mm/s bridges. Leave supports off. Check for zero colour changes in Preview.
+1. Open the same [3MF](print/ESPoor32-A1-mini-PLA.3mf) as a project. Keep the supplied profile, object settings and placement.
+2. In **Objects**, expand **VIRM Chassis** and **VIRM Cab**. Assign both objects and all three parts (`Tray - NS blue`, `Cover - NS yellow` and `Cover - NS blue`) to filament **1**. Use your chosen PLA for that slot.
+3. Disable the prime tower, slice and confirm **zero filament changes** in Preview. Bambu Studio 2.9.2.65 estimates **1 h 33 min and 11.3 g** for this setup.
 
 The openings, door outlines, side emblems and wheels remain. The roof emblem, stripes and central lamp rely on colour.
+
+### Other slicers
+
+Import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as separate objects in millimetres. Both already face the bed correctly. Apply the 1° rotation around Z, infill directions, inner wall width and layer heights [listed above](#print-in-two-colours). Use 72° infill for the cover and 43° for the tray.
+
+The reference profile uses four walls, Arachne with 70% minimum bead width, 20% gyroid and 0.10 mm elephant foot compensation. Speeds are 45 mm/s for outer walls, 60 mm/s for inner walls and 22 mm/s for bridges. The PLA profile uses a 220 °C nozzle and a 65 °C textured PEI plate. Leave supports and brim off. The standalone STL workflow has not been slice-tested.
 
 ## After printing
 
