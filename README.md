@@ -32,7 +32,7 @@ The raised wheels share the yellow body colour and the tray prints entirely in b
 ## Print in one colour
 
 1. Open the same [3MF](print/ESPoor32-A1-mini-PLA.3mf) as a project. Keep the supplied profile, object settings and placement.
-2. In **Objects**, expand **VIRM Chassis** and **VIRM Cab**. Assign both objects and all three parts (`Tray - NS blue`, `Cover - NS yellow` and `Cover - NS blue`) to filament **1**. Use your chosen PLA for that slot.
+2. In **Objects**, set **VIRM Chassis** and **VIRM Cab** to filament **1**. Expand **VIRM Cab** and check that both `Cover - NS yellow` and `Cover - NS blue` also use filament **1**. Use your chosen PLA for that slot.
 3. Disable the prime tower, slice and confirm **zero filament changes** in Preview. Bambu Studio 2.9.2.65 estimates **1 h 33 min and 11.3 g** for this setup.
 
 The openings, door outlines, side emblems and wheels remain. The roof emblem, stripes and central lamp rely on colour.
@@ -43,13 +43,15 @@ The [3MF](print/ESPoor32-A1-mini-PLA.3mf) includes these settings for both colou
 
 | Setting | A1 mini · 0.4 mm nozzle · PLA |
 | --- | --- |
+| Base presets | `0.12mm High Quality @BBL A1M` with `Generic PLA @BBL A1M` |
+| Quality (Advanced) | Enable **Avoid crossing wall** (`reduce_crossing_wall`) |
 | Placement | Both parts rotated 1° around Z, 100% scale, print by layer |
 | Layers | 0.20 mm first layer, then 0.12 mm. On the cover only, use 0.20 mm layers between print heights 8.24 and 18.44 mm, then return to 0.12 mm. |
 | Walls | Four walls, 0.44 mm inner wall line width, Arachne with 70% minimum bead width |
 | Shells | Five top and five bottom layers, 0.80 mm minimum top thickness |
 | Infill | 20% gyroid, 72° for VIRM Cab (cover) and 43° for VIRM Chassis (tray) |
 | First layer | 25 mm/s walls, 45 mm/s infill, 0.10 mm elephant foot compensation |
-| Speeds | 45 mm/s outer walls, 60 mm/s inner walls, 50 mm/s internal solid infill and top surfaces, 22 mm/s bridges |
+| Speeds | 45 mm/s outer walls, 60 mm/s inner walls, 180 mm/s sparse infill, 50 mm/s internal solid infill and top surfaces, 22 mm/s bridges |
 | Temperatures | 220 °C nozzle, 65 °C textured PEI plate |
 | Supports and brim | Both off |
 
