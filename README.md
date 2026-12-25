@@ -23,8 +23,7 @@ Ethernet and USB-C share the flat end. The microSD card slides into a guided slo
 1. Download the [3MF](print/ESPoor32-A1-mini-PLA.3mf) and open it as a **project** in Bambu Studio. A geometry-only import discards the colour and print settings.
 2. Select an A1 mini with a 0.4 mm nozzle and textured PEI plate. Map AMS Lite filament **1 to yellow PLA** and **2 to blue PLA**. Check the spool labels.
 3. Print both parts together by layer at 100% scale, roof and tray floor down. Keep the prime tower enabled, with supports and brim off.
-4. Keep the supplied **1° rotation** of both parts, **0.44 mm inner walls** and object infill directions of **72° for VIRM Cab** and **43° for VIRM Chassis**. Auto-arranging or resetting the profile can introduce gaps around the roof emblem or repeated infill paths.
-5. Keep the variable layers. The first is 0.20 mm, followed by 0.12 mm layers. The cover uses 0.20 mm layers between print heights 8.24 and 18.44 mm, then returns to 0.12 mm.
+4. Keep the supplied placement and [print settings](#print-settings). Auto-arranging or resetting the profile can introduce gaps around the roof emblem or repeated infill paths.
 
 ![Blue bands around both decks of windows with raised yellow wheels above the blue tray](docs/side.jpg)
 
@@ -38,11 +37,25 @@ The raised wheels share the yellow body colour and the tray prints entirely in b
 
 The openings, door outlines, side emblems and wheels remain. The roof emblem, stripes and central lamp rely on colour.
 
-### Other slicers
+## Print settings
 
-Import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as separate objects in millimetres. Both already face the bed correctly. Apply the 1° rotation around Z, infill directions, inner wall width and layer heights [listed above](#print-in-two-colours). Use 72° infill for the cover and 43° for the tray.
+The [3MF](print/ESPoor32-A1-mini-PLA.3mf) includes these settings for both colour options.
 
-The reference profile uses four walls, Arachne with 70% minimum bead width, 20% gyroid and 0.10 mm elephant foot compensation. Speeds are 45 mm/s for outer walls, 60 mm/s for inner walls and 22 mm/s for bridges. The PLA profile uses a 220 °C nozzle and a 65 °C textured PEI plate. Leave supports and brim off. The standalone STL workflow has not been slice-tested.
+| Setting | A1 mini · 0.4 mm nozzle · PLA |
+| --- | --- |
+| Placement | Both parts rotated 1° around Z, 100% scale, print by layer |
+| Layers | 0.20 mm first layer, then 0.12 mm. On the cover only, use 0.20 mm layers between print heights 8.24 and 18.44 mm, then return to 0.12 mm. |
+| Walls | Four walls, 0.44 mm inner wall line width, Arachne with 70% minimum bead width |
+| Shells | Five top and five bottom layers, 0.80 mm minimum top thickness |
+| Infill | 20% gyroid, 72° for VIRM Cab (cover) and 43° for VIRM Chassis (tray) |
+| First layer | 25 mm/s walls, 45 mm/s infill, 0.10 mm elephant foot compensation |
+| Speeds | 45 mm/s outer walls, 60 mm/s inner walls, 50 mm/s internal solid infill and top surfaces, 22 mm/s bridges |
+| Temperatures | 220 °C nozzle, 65 °C textured PEI plate |
+| Supports and brim | Both off |
+
+### Single-colour STL files
+
+Import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as separate objects in millimetres. Both already face the bed correctly. Apply the rotation and settings above, assign one PLA filament and disable the prime tower. The STL meshes were slice-tested in Bambu Studio 2.9.2.65 using the supplied project’s placement and profile. Other slicers remain untested.
 
 ## After printing
 

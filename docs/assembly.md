@@ -2,7 +2,7 @@
 
 [ESPoor32](../README.md) · V25 Eco
 
-Use a matching V25 Eco cover and tray. The internal stops beside the microSD slot must enter the recesses inside the cab.
+Use a matching V25 Eco cover and tray. The tray’s rear key blocks beside the microSD slot must fit into the pockets inside the cab.
 
 Disconnect Ethernet and USB-C and remove the microSD card. Leave the PoE HAT attached with its original screws. The **flat end** of the case holds the ports. The **cab** is the sloped end over the microSD slot.
 
