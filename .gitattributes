@@ -1,0 +1,2 @@
+# Review the parametric sources for these generated CAD exports.
+cad/*.step -diff linguist-generated=true

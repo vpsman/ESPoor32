@@ -1,12 +1,12 @@
-# ESPoor32
+# ESPoor32 · VIRM V25 Eco
 
-A 3D-printable, two-piece enclosure for the **Waveshare ESP32-S3-POE-ETH** with its PoE HAT. The yellow and blue body takes its cues from the Dutch VIRM double-decker. Both decks of windows vent the case, even when it sits flat on a desk.
+A two-piece enclosure for the **Waveshare ESP32-S3-POE-ETH** with its PoE HAT, inspired by the Dutch VIRM double-decker. Two rows of open windows provide ventilation. The yellow cab wraps around the microSD slot and meets the blue tray along the bottom edge.
 
-![ESPoor32 CAD render showing the sloped cab, two rows of window vents and blue NS emblems](docs/cab.jpg)
+**[A1 mini AMS Lite project](print/ESPoor32-A1-mini-PLA.3mf)** · [Assembly guide](docs/assembly.md) · [Print in one colour](#print-in-one-colour) · [Edit the design](#edit-the-design)
 
-**[Open the A1 mini project](print/ESPoor32-A1-mini-PLA.3mf)** · [Print in one colour](#print-in-one-colour) · [Assembly guide](docs/assembly.md) · [Edit the design](#edit-the-design)
+![The VIRM cab with a blue roof, yellow NS emblem, recessed lights and a guided card opening](docs/cab.jpg)
 
-> **Print-tested · V22** — This version has been printed, assembled and reported to work well with the board and PoE HAT. No measured thermal or wireless results are available. All illustrations are CAD renders.
+**Prototype** — V25 Eco has passed digital assembly and slicer checks. Physical fit, temperature under PoE load and 2.4 GHz performance remain unverified. All illustrations are CAD renders.
 
 ## Hardware and fit
 
@@ -20,39 +20,29 @@ Ethernet and USB-C share the flat end. The microSD card slides into a guided slo
 
 ## Print in two colours
 
-1. Download the [3MF](print/ESPoor32-A1-mini-PLA.3mf) and open it as a **project** in Bambu Studio. The project was saved and tested with **2.9.2.65**. If an older version offers to import geometry only, update Bambu Studio and reopen the project to keep the colour assignments and print settings.
-2. Select an A1 mini with a 0.4 mm nozzle and textured PEI plate. Map filament **1 to yellow PLA** and **2 to blue PLA** on the AMS Lite. Check the spool labels before printing.
-3. Keep both parts on the plate at 100%, with the roof and tray floor down. Slice **by layer** so the small PCB hooks have time to cool. Leave the prime tower enabled.
+1. Download the [3MF](print/ESPoor32-A1-mini-PLA.3mf) and open it as a **project** in Bambu Studio. A geometry-only import discards the colour and print settings.
+2. Select an A1 mini with a 0.4 mm nozzle and textured PEI plate. Map AMS Lite filament **1 to yellow PLA** and **2 to blue PLA**. Check the spool labels.
+3. Print both parts together by layer at 100% scale, roof and tray floor down. Keep the prime tower enabled, with supports and brim off.
+4. Keep the supplied **1° rotation** of both parts, **0.44 mm inner walls** and object infill directions of **72° for VIRM Cab** and **43° for VIRM Chassis**. Auto-arranging or resetting the profile can introduce gaps around the roof emblem or repeated infill paths.
+5. Keep the variable layers. The first is 0.20 mm, followed by 0.12 mm layers. The cover uses 0.20 mm layers between print heights 8.24 and 18.44 mm, then returns to 0.12 mm.
 
-| Reference slice | A1 mini · Generic PLA |
-| --- | --- |
-| Temperatures | 220 °C nozzle, 65 °C textured PEI plate |
-| Layers | 0.20 mm first layer, then 0.12 mm |
-| Walls and infill | 4 walls, Arachne, 70% minimum bead width, 20% gyroid infill |
-| First layer | 25 mm/s walls, 45 mm/s infill, 0.10 mm elephant foot compensation |
-| Speeds | 45 mm/s outer walls, 60 mm/s inner walls, 22 mm/s bridges |
-| Solid surfaces | 50 mm/s internal solid infill and top surfaces |
-| Shell | 5 top and 5 bottom layers, 0.8 mm minimum top thickness |
-| Travel | Avoid crossing walls enabled |
-| Supports and brim | Both off |
-| Time and colour changes | About 3 h 33 min, 39 changes |
-| Filament | 25.46 g yellow and 12.17 g blue, including purging and the prime tower |
+![Blue bands around both decks of windows with raised yellow wheels above the blue tray](docs/side.jpg)
 
-The two finished parts account for about **10.8 g** of the estimated **37.63 g** total. The blue side emblems account for most of the colour changes. Your slicer and flushing settings may give different estimates.
+The raised wheels share the yellow body colour and the tray prints entirely in blue. Bambu Studio 2.9.2.65 estimates **4 h 41 min, 70 filament changes and 56 g** for this plate. That includes 33.2 g yellow and 22.8 g blue. About 11.25 g goes into the parts. Filament profiles and flushing settings affect the totals.
 
 ## Print in one colour
 
-To keep the tuned settings in Bambu Studio, open the [3MF](print/ESPoor32-A1-mini-PLA.3mf) as a project, remove both objects from the plate and import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as **two separate objects**. Both meshes are in millimetres and already oriented for printing. Assign both to the same PLA filament, turn off the prime tower and arrange them side by side. Check that the slice preview shows zero filament changes.
+Import [Cover.stl](print/Cover.stl) and [Tray.stl](print/Tray.stl) as separate objects in millimetres. They are already oriented for printing. Assign both to the same PLA filament and disable the prime tower. Start with a 0.20 mm first layer, 0.12 mm subsequent layers, four walls, Arachne, 20% gyroid, 45 mm/s outer walls and 22 mm/s bridges. Leave supports off. Check for zero colour changes in Preview.
 
-The one-colour reference slice for the A1 mini estimates **1 h 41 min** and **10.78 g of PLA**. For other slicers, start with the two STLs and the settings above. The side emblems remain raised. The roof emblem and window bands are colour details and disappear in a single colour.
+The openings, door outlines, side emblems and wheels remain. The roof emblem, stripes and central lamp rely on colour.
 
 ## After printing
 
-For either print option, let the plate cool, then lift each part by the solid ends. Follow the [assembly guide](docs/assembly.md) to test the catches and install the board.
+Let the plate cool and lift both parts by the solid ends. Follow the [assembly guide](docs/assembly.md) to check the bridges, test the catches and install the board.
 
 ## Edit the design
 
-The [cover](cad/Cover.step) and [tray](cad/Tray.step) STEP solids share the assembled origin. For parametric edits, start with [case.py](design/case.py) for the fit and catches, [train.py](design/train.py) for the cab details and vents, and [build.py](design/build.py) for the colour boundaries.
+The [cover](cad/Cover.step) and [tray](cad/Tray.step) STEP solids share the assembled origin. For parametric edits, see [case.py](design/case.py) for fit and catches, [cab.py](design/cab.py) for the nose, [train.py](design/train.py) for details and vents, and [build.py](design/build.py) for the colour boundaries.
 
 The pinned dependencies require **Python 3.12–3.14**. The build was tested with Python 3.13. From the project root, activate a virtual environment and run
 
@@ -62,7 +52,9 @@ python design/build.py
 python design/check.py
 ```
 
-The build writes STEP solids, single-colour STLs and aligned yellow and blue STL pairs to `build/`. To use a colour pair, import both files for that half together as one multipart object. The supplied 3MF stays unchanged. The checks sample layer continuity, catch motion, tray alignment and clearance for the card and cable plug. They cannot predict printed strength or button feel.
+The build writes STEP solids and bed-oriented STLs to `build/`. For a two-colour rebuild, import `Cover-yellow.stl` and `Cover-blue.stl` together as one multipart object. Import `Tray.stl` separately and assign it blue. The build leaves the supplied 3MF and its slicer settings unchanged.
+
+The checks sample layer continuity, catch motion, tray alignment, cover travel past a simplified tilted HAT and clearance for the card and cable plug. They cannot predict printed strength or button feel.
 
 ## Licence and credits
 

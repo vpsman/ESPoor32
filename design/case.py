@@ -1,10 +1,11 @@
-"""ESPoor32, revision 22. All dimensions in mm.
+"""ESPoor32, revision 25. All dimensions in mm.
 
 X runs from the Ethernet end to the cab, Y across the board and Z upwards
 from the outside of the tray. The board starts at X=0 and straddles Y=0.
 """
 
 import cadquery as cq
+from cab import cab_shell
 from marks import badge
 from shapes import along_x, box, pair, rib
 from train import train
@@ -37,6 +38,17 @@ FIT = 0.045
 POST_EDGE = 11.52 - FIT
 
 
+# The two rear keys now lie inside the cab. The heel still registers the PCB.
+HEEL_X = 72.855
+HEEL_END = 74.06
+HEEL_Y = 11.38
+HEEL_TOP = 7.24
+KEY_GAP = 0.18
+KEY_FACE = HEEL_X - KEY_GAP
+KEY_INNER = 10.74
+POCKET_Y = HEEL_Y + 0.19
+
+
 def tray():
     t = box(A, B, -OUT, OUT, 0, FLOOR).edges("|Z").fillet(1.05)
     # Label down. The steel socket occupies x57..63 and bottoms near 1.58.
@@ -57,6 +69,9 @@ def tray():
             (63.90, 1.20),
         ],
     )
+    # Stop the raised deck within the new mouth. The cover lands on the
+    # flat blue floor along the whole of the visible cab end.
+    deck = deck.cut(pair(box(HEEL_END, 76, 6.18, 8, 0.60, 2)))
     t = t.union(deck).faces("<Z").edges().chamfer(0.28)
 
     # Flare the underside of the grip opening at 45 degrees. Use matched
@@ -77,8 +92,8 @@ def tray():
                 (63.90, 7.16),
                 (64.45, 5.98),
                 (72.98, 5.98),
-                (B, 6.75),
-                (B, 7.95),
+                (HEEL_END, 6.59),
+                (HEEL_END, 7.95),
                 (63.55, 7.95),
                 (63.55, 8.74),
                 (56.30, 8.74),
@@ -89,7 +104,8 @@ def tray():
     )
     # Socket entry chamfer while the hole pilots are still below the PCB.
     rail = rail.cut(rib(56.10, 63.90, [(6.85, 3.63), (7.72, 4.50), (6.85, 4.50)]))
-    # Keep heel/tenon interface free.
+    # Keep the ends below the entry roof. The rails start 0.19 mm wider
+    # per side than the inner lip so the card cannot snag at the handoff.
     rail = rail.cut(box(72.97, 76, 5, 8, 3.32, 5)).cut(box(72.97, 76, 7.55, 9, 1, 6))
     t = t.union(pair(rail))
     # Six layers across the guides. Top is 0.28 mm below the PCB.
@@ -117,12 +133,13 @@ def tray():
     # A single footprint and vertical walls for each rear support.
     pad = box(67.5, 72.88, 7.90, 10.94, 0.72, TOP + 0.04).edges("|Z").fillet(0.44)
     pad = pad.cut(box(67, 74, 7, 12, SEAT, 8))
-    # Rear lap is a longitudinal lock independent of sidewall flex.
-    stop = box(74.34, B, 7.55, OUT, 0.62, 6.12).edges("|Z and >X and >Y").fillet(1.05)
-    # Wide vertical abutments take PCB thrust at 0.055 mm travel.
-    heel = box(72.0, B, 7.55, 9.40, 0.64, 6.12).cut(box(71.8, 72.855, 7, 10, SEAT, 8))
-    # Fill the step below each abutment to support the entire print.
-    t = t.union(pair(stop)).union(pair(heel))
+    # Recess the thrust blocks behind the uninterrupted front wall. Their
+    # outer ends engage the cover shoulders independently of the side catches.
+    pad = pad.cut(box(68.86, 73, 10.52, 12, 0.60, 5))
+    heel = box(HEEL_X, HEEL_END, 7.55, HEEL_Y, 0.64, HEEL_TOP)
+    heel = heel.edges(">Z and |X and >Y").chamfer(0.14)
+    # Carry the support into the heel below the PCB.
+    t = t.union(pair(heel)).union(pair(box(72.0, 73.1, 7.55, 10.52, 0.64, SEAT)))
     t = t.union(pair(pad))
     # The only split on the face continues the two edges of the jack
     # straight down beside USB-C. The outer corners belong to the hood.
@@ -267,10 +284,8 @@ def button_zone(c):
 
 
 def cover():
-    hi = hull(A, B, OUT, H, 52.80, 9.20, 2.60, 1.05)
-    lo = hull(0.55, BI, SIDE, ROOF, 52.40, 8.48, 1.36, 0.24)
-    # Limit the first roof layers to self-supporting bevels.
-    hi = hi.cut(along_x(-14, 14, [(52.79, H), (58, H - 5.21 * 0.68), (58, 27), (52.79, 27)]))
+    hi = cab_shell(hull)
+    lo = cab_shell(hull, inner=True)
     hi = hi.cut(along_x(-14, 14, [(A + 0.80, H), (-2, H - 2.8 - A), (-2, 27), (A + 0.80, 27)]))
     hi = hi.cut(
         pair(
@@ -281,16 +296,24 @@ def cover():
     # Unbroken, constant-width pillars down to the base seam.
     c = c.cut(box(-2, 2, -JACK, JACK, -2, TOP + 13.41).edges("|X and >Z").fillet(0.22))
     c = c.cut(box(-0.13, 3, -11.52, 11.52, 0.40, 8.36))
-    # Downward tenons trapped behind two continuous tray end walls.
-    c = c.union(
-        pair(
-            along_x(
-                9.60, 11.36, [(73.18, 1), (74.75, 1), (74.75, 8.65), (74.32, 8.65), (73.18, 7.00)]
-            )
-        )
+    # A full-depth cab wall wraps both corners. Two internal keyways open
+    # towards the floor, so the cover still lifts straight off. Ramp the
+    # inner faces for roof-down printing, leaving 0.81 mm outside the keys.
+    shoulder = rib(
+        69.08,
+        KEY_FACE,
+        [(KEY_INNER, FLOOR), (KEY_INNER, 7.30), (SIDE, 7.78), (11.35, 7.78), (11.35, FLOOR)],
     )
-    c = c.cut(box(74.14, 77, -14, 14, -1, 6.32))
-    c = c.cut(box(72.95, 77, -9.60, 9.60, -1, 6.32))
+    c = c.union(pair(shoulder))
+    c = c.cut(pair(box(KEY_FACE, BI, 9.5, POCKET_Y, 0.6, HEEL_TOP + 0.26)))
+    # Taper the entrance from 13.92 mm to 12.80 mm at the inside face.
+    entry = (
+        cq.Workplane("XY")
+        .polyline([(74.12, -6.334), (B, -6.96), (76, -6.96), (76, 6.96), (B, 6.96), (74.12, 6.334)])
+        .close()
+        .extrude(4.20)
+    )
+    c = c.cut(entry)
     # The roof of the slot prints directly onto the tail wall (lid inverted).
     mouth = along_x(
         -7.31,
@@ -352,16 +375,16 @@ def cover():
     )
     aft = aft.edges("<Z and <X").chamfer(0.20)
     c = c.union(pair(face_land)).union(pair(aft))
-    # Two short integral edge stops. Print onto the side walls at a 1:1.15
-    # slope. The lead-in at the lower end bears only on the PCB edge,
-    # directly above the existing tray pads. No suspended features.
+    # Keep both edge stops beyond the free end of the tilted PoE board
+    # throughout the vertical closing stroke. They land over the rear tray
+    # pads, leaving 0.04 mm above a nominal board at its outer edge.
     shoulder = rib(
-        43.05,
-        45.95,
+        52.40,
+        55.25,
         [
-            (SIDE + 0.15, 5.52),
-            (SIDE, 5.52),
-            (9.94, 6.68),
+            (SIDE + 0.15, 5.72),
+            (SIDE, 5.72),
+            (9.94, 6.88),
             (9.94, 7.16),
             (SIDE, 8.54),
             (SIDE + 0.15, 8.54),

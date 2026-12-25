@@ -3,8 +3,10 @@
 import manifold3d as md
 import numpy as np
 import trimesh as tm
+from case import CATCHES, HOOK, TOP, A, H, L, W
+from train import WINDOWS
+
 from build import OUTPUT
-from case import CATCHES, HOOK, A, H
 
 M = md.Manifold
 
@@ -19,17 +21,23 @@ def load(name):
 # Slice all pieces perpendicular to their actual print direction.
 for name in ["Tray", "Cover"]:
     m = load(name)
-    z = 0.1
+    # Match the project layer centres, including the thicker section
+    # after the last tray layer and clear of the snap pockets.
+    z = 0.0
     last = None
     layers = 0
-    while z < m.bounding_box()[5]:
-        sect = m.slice(z)
+    while True:
+        thick = 8.24 <= z < 18.44
+        height = 0.20 if not layers or thick else 0.12
+        if z + height / 2 >= m.bounding_box()[5]:
+            break
+        sect = m.slice(z + height / 2)
         assert not sect.is_empty(), (z, name)
         if last is not None:
             for region in sect.decompose():
                 assert (region ^ last).area() > 1e-6, (name, z, region.bounds())
         last = sect
-        z += 0.16 if layers == 0 else 0.12
+        z = round(z + height, 2)
         layers += 1
     print(name, layers, "slices checked for disconnected islands", flush=True)
 
@@ -56,6 +64,17 @@ def installed(name):
 tray = installed("Tray")
 lid = installed("Cover")
 assert abs((tray ^ lid).volume()) < 1.0e-4
+
+# As the lid descends, each board sweeps from below the rim to its seated
+# height in lid coordinates. Bound the tilted HAT board with margin in XYZ.
+# This envelope excludes fasteners and components outside the board outline.
+assert crop(lid, 15.30, -10.65, -1, 36.35, 21.30, 24.20).volume() < 1e-5
+assert crop(lid, 0, -W / 2, -1, L, W, TOP + 1).volume() < 1e-5
+for side in (-1, 1):
+    # A 0.12 mm upward motion must reach each stop over its tray support.
+    stop = crop(lid, 52.4, side * (W / 2 - 0.5) - 0.5, TOP, 2.85, 1, 0.12)
+    assert stop.volume() > 0.005
+print("Full cover descent clears the HAT and PCB envelopes, both edge stops retain the PCB")
 for x in CATCHES:
     for side in (-1, 1):
         t = tray if side == 1 else tray.mirror((0, 1, 0))
@@ -97,3 +116,36 @@ for exposed, shift in [(0.31, 0), (0.35, 0.12), (0.50, 0.12)]:
         assert abs((m ^ plug).volume()) < 0.0001
 assert (tray ^ move(M.cube((15, 16, 7)), -15.5, -8, -0.5)).volume() > 0.001
 print("Longitudinal slide, card path and plug clearance checks passed")
+
+
+# The old stepped seam ran across these two patches on each cab corner.
+# They must be solid cover, with the tray entirely behind them.
+for sign in (-1, 1):
+    c = lid if sign == 1 else lid.mirror((0, 1, 0))
+    t = tray if sign == 1 else tray.mirror((0, 1, 0))
+    for patch in (
+        move(M.cube((0.84, 4.30, 6.47)), 74.60, 7.01, 1.001),
+        move(M.cube((3.29, 0.78, 6.47)), 71.10, 11.59, 1.001),
+    ):
+        assert (patch - c).volume() < 1e-5
+        assert (patch ^ t).volume() < 1e-5
+    # The card should pass from the cab into a slightly wider guide with
+    # no inward-facing step, even with small lateral errors in assembly.
+    mouth = crop(c, 74, 6, 1.5, 2, 6.8, 1.7)
+    rail = crop(t, 74.055, 5, 1.5, 0.005, 2.54, 1.7)
+    assert not mouth.is_empty() and not rail.is_empty()
+    assert rail.bounding_box()[1] - mouth.bounding_box()[1] > 0.18
+    key = crop(t, 72.8, 9.5, 1.0, 1.4, 2.1, 6.3)
+    for h in (0, 2, 4):
+        assert (key ^ move(c, x=0.35, z=h)).volume() > 0.20
+print("Wraparound cab, guide transition and internal stops passed")
+
+# Check the full wall between the bogies and the open windows above it.
+
+for sign in (-1, 1):
+    sill = move(M.cube((8.05, 1.26, 1.64)), 33.25, sign * 11.74 - 0.63, 2.52)
+    assert (sill - lid).volume() < 1e-5
+for x in WINDOWS:
+    for z in (8.81, 19.58):
+        assert crop(lid, x - 1.60, -13, z - 0.80, 3.20, 26, 1.60).volume() < 1e-5
+print("Solid lower sides and open windows on both decks passed")
