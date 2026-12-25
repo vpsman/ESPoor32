@@ -1,0 +1,9 @@
+/build/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.gcode
+*.gcode.3mf
+.DS_Store
+Thumbs.db
